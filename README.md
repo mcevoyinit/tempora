@@ -86,6 +86,29 @@ Defaults to Tempo mainnet. For testnet:
 export TEMPORA_RPC=https://rpc.moderato.tempo.xyz
 ```
 
+## Live API
+
+Hosted instance running on Tempo mainnet:
+
+```bash
+# Stamp text
+curl -X POST "https://wrestling-diameter-demographic-centered.trycloudflare.com/stamp?text=hello"
+
+# Verify a hash
+curl "https://wrestling-diameter-demographic-centered.trycloudflare.com/verify/<hash>"
+
+# List all stamps
+curl "https://wrestling-diameter-demographic-centered.trycloudflare.com/stamps"
+```
+
+Or self-host:
+
+```bash
+pip install tempora uvicorn fastapi python-multipart
+export TEMPORA_KEY=0x<your-key>
+uvicorn tempora.web:app --port 8401
+```
+
 ## Cost
 
 $0.01 per stamp. Verification is free (reads the chain). A $1 wallet stamps 100 documents.
