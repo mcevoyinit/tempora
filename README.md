@@ -6,7 +6,9 @@ Prove anything existed at a specific time. One command, one cent.
 
 ## How it works
 
-On Tempo, every stablecoin transfer can carry a 32-byte memo. Tempora uses this: it SHA-256 hashes your file, then sends $0.01 pathUSD to itself with the hash as the memo. The payment IS the proof — no separate notarization step, no smart contracts, no oracle. The on-chain receipt is your timestamped attestation.
+On Tempo, every TIP-20 stablecoin transfer can carry a 32-byte memo. Tempora uses this: it SHA-256 hashes your file, then sends $0.01 pathUSD to itself with the hash as the memo. A single transaction both pays the fee and records the proof — the payment receipt is the attestation.
+
+Similar patterns exist elsewhere (Bitcoin OP_RETURN, Stellar memos, Solana memo program), so the technique isn't new. What makes it practical here is the combination: sub-cent cost, sub-second finality, stablecoin fees, and a 32-byte memo field that maps exactly to a SHA-256 digest. At these prices, per-document stamping actually makes sense.
 
 ## CLI
 
